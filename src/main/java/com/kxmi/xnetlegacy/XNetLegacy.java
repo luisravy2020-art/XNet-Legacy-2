@@ -9,7 +9,10 @@ import net.minecraft.block.Block;
 public class XNetLegacy {
  public static final String MODID="xnetlegacy", VERSION="4.0.1-1.7.10";
  public static Block cable,connector,controller;
+ public static XNetLegacy instance;
  @Mod.EventHandler public void preInit(FMLPreInitializationEvent e) {
+  instance=this;
+  cpw.mods.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this,new com.kxmi.xnetlegacy.gui.GuiHandler());
   cable=new BlockCable(); connector=new BlockConnector(); controller=new BlockController();
   GameRegistry.registerBlock(cable,"cable"); GameRegistry.registerBlock(connector,"connector"); GameRegistry.registerBlock(controller,"controller");
   GameRegistry.registerTileEntity(TileConnector.class,MODID+".connector");
