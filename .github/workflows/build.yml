@@ -14,10 +14,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '8'
-      - name: Set up Gradle 2.14.1
+      - name: Set up Gradle 4.4.1
         uses: gradle/gradle-build-action@v2
         with:
-          gradle-version: '2.14.1'
+          gradle-version: '4.4.1'
       - name: Build Forge 1.7.10 mod
         run: gradle --no-daemon clean build
       - name: Upload JAR
