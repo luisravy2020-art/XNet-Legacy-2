@@ -14,7 +14,7 @@ public final class EnergyChannel {
    }
   }
  }
- private static TileEntity adjacent(TileConnector c){ForgeDirection d=c.getFacing();return c.getWorldObj().getTileEntity(c.xCoord+d.offsetX,c.yCoord+d.offsetY,c.zCoord+d.offsetZ);}
+ private static TileEntity adjacent(TileConnector c){ForgeDirection d=c.getFacing();return c.worldObj.getTileEntity(c.xCoord+d.offsetX,c.yCoord+d.offsetY,c.zCoord+d.offsetZ);}
  private static int extract(TileEntity t,ForgeDirection d,int max,boolean simulate){try{Method m=t.getClass().getMethod("extractEnergy",ForgeDirection.class,int.class,boolean.class);return ((Number)m.invoke(t,d,max,simulate)).intValue();}catch(Exception e){return 0;}}
  private static int receive(TileEntity t,ForgeDirection d,int n,boolean simulate){try{Method m=t.getClass().getMethod("receiveEnergy",ForgeDirection.class,int.class,boolean.class);return ((Number)m.invoke(t,d,n,simulate)).intValue();}catch(Exception e){return 0;}}
 }
