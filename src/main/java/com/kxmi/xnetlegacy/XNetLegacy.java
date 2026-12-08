@@ -7,7 +7,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import net.minecraft.block.Block;
 @Mod(modid=XNetLegacy.MODID,name="XNet Legacy",version=XNetLegacy.VERSION,acceptedMinecraftVersions="[1.7.10]")
 public class XNetLegacy {
- public static final String MODID="xnetlegacy", VERSION="4.0.0-1.7.10";
+ public static final String MODID="xnetlegacy", VERSION="4.0.1-1.7.10";
  public static Block cable,connector,controller;
  @Mod.EventHandler public void preInit(FMLPreInitializationEvent e) {
   cable=new BlockCable(); connector=new BlockConnector(); controller=new BlockController();
