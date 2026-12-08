@@ -8,18 +8,9 @@ import net.minecraftforge.common.util.ForgeDirection;
 public final class EnergyChannel {
  private EnergyChannel(){}
  public static void transfer(ChannelConfig cfg,List<TileConnector> cs){
-  for(TileConnector source:cs){if(!source.isEnabled())continue;TileEntity src=adjacent(source);if(src==null)continue;ForgeDirection sd=source.getFacing().getOpposite();
-   int available=extract(src,sd,cfg.getRate(),true);if(available<=0)continue;
-   for(TileConnector dest:cs){if(dest==source||!dest.isEnabled())continue;TileEntity dst=adjacent(dest);if(dst==null)continue;ForgeDirection dd=dest.getFacing().getOpposite();
-    int room=receive(dst,dd,available,true);if(room<=0)continue;
-    int amount=extract(src,sd,Math.min(available,room),false);if(amount<=0)break;
-    int accepted=receive(dst,dd,amount,false);
-    if(accepted<amount){
-     // RF implementations should honor simulation. Any discrepancy is logged as a provider contract violation;
-     // never extract a speculative amount in the normal path.
-     return;
-    }
-    available-=accepted;if(available<=0)break;
+  for(TileConnector s:cs){if(!s.canExtract())continue;TileEntity src=adjacent(s);if(src==null)continue;ForgeDirection sd=s.getFacing().getOpposite();int available=extract(src,sd,cfg.getRate(),true);if(available<=0)continue;
+   for(TileConnector d:cs){if(d==s||!d.canInsert())continue;TileEntity dst=adjacent(d);if(dst==null)continue;ForgeDirection dd=d.getFacing().getOpposite();int room=receive(dst,dd,available,true);if(room<=0)continue;int amount=extract(src,sd,Math.min(available,room),false);if(amount<=0)break;int accepted=receive(dst,dd,amount,false);
+    if(accepted<amount){receive(src,sd,amount-accepted,false);break;}available-=accepted;if(available<=0)break;
    }
   }
  }
