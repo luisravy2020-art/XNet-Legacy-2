@@ -22,6 +22,6 @@ public class TileController extends TileEntity {
  public void addEnergy(int n){energy=Math.min(capacity,energy+Math.max(0,n));markDirty();}
  public void readFromNBT(NBTTagCompound n){super.readFromNBT(n);running=!n.hasKey("Running")||n.getBoolean("Running");energy=n.getInteger("Energy");selectedChannel=n.hasKey("SelectedChannel")?n.getInteger("SelectedChannel"):0;if(selectedChannel<0||selectedChannel>=8)selectedChannel=0;NBTTagList l=n.getTagList("Channels",10);for(int i=0;i<8&&i<l.tagCount();i++)channels[i].readFromNBT(l.getCompoundTagAt(i));}
  public net.minecraft.network.Packet getDescriptionPacket(){NBTTagCompound n=new NBTTagCompound();writeToNBT(n);return new net.minecraft.network.play.server.S35PacketUpdateTileEntity(xCoord,yCoord,zCoord,1,n);}
- public void onDataPacket(net.minecraft.network.NetworkManager net,net.minecraft.network.play.server.S35PacketUpdateTileEntity packet){readFromNBT(packet.func_148857_g());}
+ public void onDataPacket(net.minecraft.network.NetworkManager net,net.minecraft.network.play.server.S35PacketUpdateTileEntity packet){readFromNBT(packet.getNbtCompound());}
  public void writeToNBT(NBTTagCompound n){super.writeToNBT(n);n.setBoolean("Running",running);n.setInteger("Energy",energy);n.setInteger("SelectedChannel",selectedChannel);NBTTagList l=new NBTTagList();for(int i=0;i<8;i++){NBTTagCompound c=new NBTTagCompound();channels[i].writeToNBT(c);l.appendTag(c);}n.setTag("Channels",l);}
 }
