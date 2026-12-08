@@ -9,7 +9,7 @@ public final class EnergyChannel {
  private EnergyChannel(){}
  public static void transfer(ChannelConfig cfg,List<TileConnector> cs){
   for(TileConnector s:cs){if(!s.canExtract())continue;TileEntity src=adjacent(s);if(src==null)continue;ForgeDirection sd=s.getFacing().getOpposite();int available=extract(src,sd,cfg.getRate(),true);if(available<=0)continue;
-   for(TileConnector d:cs){if(d==s||!d.canInsert())continue;TileEntity dst=adjacent(d);if(dst==null)continue;ForgeDirection dd=d.getFacing().getOpposite();int room=receive(dst,dd,available,true);if(room<=0)continue;int amount=extract(src,sd,Math.min(available,room),false);if(amount<=0)break;int accepted=receive(dst,dd,amount,false);
+   for(TileConnector d:cs){if(d==s||!d.canInsert())continue;TileEntity dst=adjacent(d);if(dst==null||dst==src)continue;ForgeDirection dd=d.getFacing().getOpposite();int room=receive(dst,dd,available,true);if(room<=0)continue;int amount=extract(src,sd,Math.min(available,room),false);if(amount<=0)break;int accepted=receive(dst,dd,amount,false);
     if(accepted<amount){receive(src,sd,amount-accepted,false);break;}available-=accepted;if(available<=0)break;
    }
   }
