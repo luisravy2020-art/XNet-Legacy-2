@@ -5,6 +5,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 public class TileConnector extends TileEntity {
  private int facing=ForgeDirection.NORTH.ordinal(),priority,limit=64,mode=1;
  private boolean enabled=true,advanced;
+ public net.minecraft.world.World getWorld(){return worldObj;}
  public ForgeDirection getFacing(){return ForgeDirection.getOrientation(facing);}
  public void cycleFacing(){facing=(facing+1)%6;markDirty();}
  public void cycleMode(){mode=mode>=3?1:mode+1;markDirty();}
