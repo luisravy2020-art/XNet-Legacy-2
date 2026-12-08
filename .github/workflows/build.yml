@@ -10,7 +10,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-22.04
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Set up Java 8
@@ -23,9 +23,11 @@ jobs:
         with:
           gradle-version: '4.4.1'
       - name: Prepare Forge 1.7.10 workspace
-        run: timeout -k 10s 150s gradle --no-daemon setupDecompWorkspace
+        timeout-minutes: 12
+        run: gradle --no-daemon --console=plain --stacktrace setupDecompWorkspace
       - name: Compile and package mod
-        run: timeout -k 10s 180s gradle --no-daemon clean build
+        timeout-minutes: 10
+        run: gradle --no-daemon --console=plain --stacktrace clean build
       - name: Upload JAR
         if: success()
         uses: actions/upload-artifact@v4
