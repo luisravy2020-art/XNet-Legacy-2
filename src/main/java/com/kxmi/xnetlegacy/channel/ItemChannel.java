@@ -39,5 +39,5 @@ public final class ItemChannel {
    }
   }
  }
- private static TileEntity adjacent(TileConnector c){ForgeDirection d=c.getFacing();return c.worldObj.getTileEntity(c.xCoord+d.offsetX,c.yCoord+d.offsetY,c.zCoord+d.offsetZ);}
+ private static TileEntity adjacent(TileConnector c){ForgeDirection d=c.getFacing();return c.getWorld().getTileEntity(c.xCoord+d.offsetX,c.yCoord+d.offsetY,c.zCoord+d.offsetZ);}
 }
