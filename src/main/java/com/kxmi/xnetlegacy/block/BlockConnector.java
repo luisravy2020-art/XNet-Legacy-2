@@ -10,5 +10,5 @@ public class BlockConnector extends BlockContainer {
  public BlockConnector(){super(Material.iron);setBlockName("xnetlegacy.connector");setBlockTextureName(XNetLegacy.MODID+":connector");setCreativeTab(net.minecraft.creativetab.CreativeTabs.tabRedstone);setHardness(1.5F);}
  public TileEntity createNewTileEntity(World w,int m){return new TileConnector();}
  public boolean isOpaqueCube(){return false;} public boolean renderAsNormalBlock(){return false;}
- public boolean onBlockActivated(World w,int x,int y,int z,EntityPlayer p,int side,float hx,float hy,float hz){if(!w.isRemote){TileEntity t=w.getTileEntity(x,y,z);if(t instanceof TileConnector)((TileConnector)t).cycleFacing();}return true;}
+ public boolean onBlockActivated(World w,int x,int y,int z,EntityPlayer p,int side,float hx,float hy,float hz){if(!w.isRemote){TileEntity t=w.getTileEntity(x,y,z);if(t instanceof TileConnector){if(p.isSneaking())((TileConnector)t).cycleMode();else ((TileConnector)t).cycleFacing();}}return true;}
 }
