@@ -1,0 +1,3 @@
+[
+ {"modid":"xnetlegacy","name":"XNet Legacy","description":"Legacy networking and automation for Minecraft 1.7.10.","version":"${version}","mcversion":"${mcversion}","url":"https://github.com/luisravy2020-art/XNet-Legacy-2","authorList":["KXMI"],"dependencies":[]}
+]
