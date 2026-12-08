@@ -10,6 +10,7 @@ public class TileController extends TileEntity {
  private boolean running=true;
  public TileController(){for(int i=0;i<8;i++)channels[i]=new ChannelConfig();channels[0].setEnabled(true);}
  public void updateEntity(){if(worldObj==null||worldObj.isRemote||!running)return;if(++tick>=5){tick=0;NetworkEngine.process(this);}}
+ public net.minecraft.world.World getWorld(){return worldObj;}
  public ChannelConfig getChannel(int i){return i>=0&&i<8?channels[i]:null;}
  public int getSelectedChannel(){return selectedChannel;}
  public void cycleSelectedChannel(){selectedChannel=(selectedChannel+1)%8;markDirty();}
