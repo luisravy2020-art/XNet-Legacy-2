@@ -11,8 +11,9 @@ public final class NetworkEngine {
  private NetworkEngine(){}
  public static void process(TileController c){
   List<TileConnector> nodes=findConnectors(c);Collections.sort(nodes,new Comparator<TileConnector>(){public int compare(TileConnector a,TileConnector b){return b.getPriority()-a.getPriority();}});
+  int itemBudget=64;
   for(int i=0;i<8;i++){ChannelConfig cfg=c.getChannel(i);if(!cfg.isEnabled())continue;
-   if(cfg.getType()==ChannelConfig.ITEM)ItemChannel.transfer(cfg,nodes);
+   if(cfg.getType()==ChannelConfig.ITEM&&itemBudget>0)itemBudget-=ItemChannel.transfer(cfg,nodes,itemBudget);
    else if(cfg.getType()==ChannelConfig.FLUID)FluidChannel.transfer(cfg,nodes);
    else if(cfg.getType()==ChannelConfig.ENERGY)EnergyChannel.transfer(cfg,nodes);
    else if(cfg.getType()==ChannelConfig.LOGIC)LogicChannel.evaluate(cfg,nodes);

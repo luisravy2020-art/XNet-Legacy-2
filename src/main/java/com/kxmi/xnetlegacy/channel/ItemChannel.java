@@ -7,8 +7,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 public final class ItemChannel {
  private ItemChannel(){}
- public static void transfer(ChannelConfig cfg,List<TileConnector> cs){
-  int budget=Math.max(0,cfg.getRate());
+ public static int transfer(ChannelConfig cfg,List<TileConnector> cs,int maxItems){
+  int budget=Math.max(0,Math.min(maxItems,cfg.getRate()));int initialBudget=budget;
   transferLoop: for(TileConnector source:cs){
    if(budget<=0)break;
    if(!source.canExtract())continue;
@@ -38,6 +38,7 @@ public final class ItemChannel {
     }
    }
   }
+  return initialBudget-budget;
  }
  private static TileEntity adjacent(TileConnector c){ForgeDirection d=c.getFacing();return c.getWorld().getTileEntity(c.xCoord+d.offsetX,c.yCoord+d.offsetY,c.zCoord+d.offsetZ);}
 }
