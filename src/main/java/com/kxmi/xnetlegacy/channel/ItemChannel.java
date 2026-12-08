@@ -128,7 +128,7 @@ public final class ItemChannel {
 
     private static int[] accessibleSlots(IInventory inventory, int side) {
         if (inventory instanceof ISidedInventory) {
-            int[] slots = ((ISidedInventory) inventory).getAccessibleSlotsFromSide(side);
+            int[] slots = ((ISidedInventory) inventory).getSlotsForFace(side);
             return slots == null ? new int[0] : slots;
         }
 
